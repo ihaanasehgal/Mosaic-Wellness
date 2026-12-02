@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bw-teal: #359F91;
+  --color-bw-teal-dark: #2B8579;
+  --color-bw-teal-soft: #EDF7F5;
+  --color-bw-orange: #F39A2F;
+  --color-bw-orange-soft: #FEF6EB;
+  --color-bw-coral: #E96369;
+  --color-bw-coral-soft: #FDF0F1;
+  --color-bw-purple: #76628C;
+  --color-bw-purple-dark: #614F75;
+  --color-bw-purple-soft: #F4F1F8;
+  --color-bw-blue: #6299BA;
+  --color-bw-blue-soft: #EFF5F9;
+  --color-bw-ink: #111111;
+  --color-bw-muted: #5C5C66;
+  --color-bw-surface: #F8F7FA;
+
+  --font-display: "Apercu", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Apercu", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Apercu Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    color: #111111;
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  /* Prevent iOS Safari auto-zoom when tapping form controls on mobile */
+  @media (max-width: 639px) {
+    input, select, textarea {
+      font-size: 16px;
+    }
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #76628C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-editorial {
+  font-family: var(--font-mono);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Crisp bold consumer-wellness card framing */
+.bw-card {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(17, 17, 17, 0.1);
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.04), 0 12px 28px -14px rgba(118, 98, 140, 0.18);
+}
+
+.bw-card-interactive {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.bw-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.08), 0 18px 34px -14px rgba(118, 98, 140, 0.26);
+}
+
+.bw-brand-stripe {
+  background: linear-gradient(
+    90deg,
+    #359F91 0%,
+    #6299BA 25%,
+    #76628C 52%,
+    #E96369 78%,
+    #F39A2F 100%
+  );
+}
+
+.bw-card-flat {
+  background-color: #f8f7fa;
+  border: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+/* Custom Bodi cursor on desktop fine-pointer devices (keeps native I-beam on text inputs) */
+@media (hover: hover) and (pointer: fine) {
+  html.bodi-cursor-enabled,
+  html.bodi-cursor-enabled body,
+  html.bodi-cursor-enabled button,
+  html.bodi-cursor-enabled a,
+  html.bodi-cursor-enabled [role="button"],
+  html.bodi-cursor-enabled [role="checkbox"],
+  html.bodi-cursor-enabled [role="tab"],
+  html.bodi-cursor-enabled [role="switch"],
+  html.bodi-cursor-enabled select,
+  html.bodi-cursor-enabled label {
+    cursor: none !important;
+  }
+
+  html.bodi-cursor-enabled input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  html.bodi-cursor-enabled textarea,
+  html.bodi-cursor-enabled [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
